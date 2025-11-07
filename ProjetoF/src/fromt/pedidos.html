@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedidos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Pedidos</h1>
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="usuarios.html">Usuários</a>
+      <a href="servicos.html">Serviços</a>
+      <a href="contratos.html">Contratos</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="form-section">
+      <h2>Novo Pedido</h2>
+      <form id="pedidoForm">
+        <input type="text" placeholder="Título" required>
+        <textarea placeholder="Descrição"></textarea>
+        <input type="text" placeholder="Localização">
+        <button type="submit">Criar Pedido</button>
+      </form>
+    </section>
+
+    <section class="list-section">
+      <h2>Pedidos Registrados</h2>
+      <table>
+        <thead><tr><th>ID</th><th>Título</th><th>Localização</th></tr></thead>
+        <tbody id="listaPedidos"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    const pedidos = [];
+    const form = document.getElementById('pedidoForm');
+    const lista = document.getElementById('listaPedidos');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const [titulo, descricao, local] = form.querySelectorAll('input, textarea');
+      pedidos.push({ id: pedidos.length + 1, titulo: titulo.value, descricao: descricao.value, localizacao: local.value });
+      lista.innerHTML = pedidos.map(p => `<tr><td>${p.id}</td><td>${p.titulo}</td><td>${p.localizacao}</td></tr>`).join('');
+      form.reset();
+    });
+  </script>
+</body>
+</html>

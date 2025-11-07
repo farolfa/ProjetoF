@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerenciar Usuários</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Usuários</h1>
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="servicos.html">Serviços</a>
+      <a href="pedidos.html">Pedidos</a>
+      <a href="contratos.html">Contratos</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="form-section">
+      <h2>Cadastrar Novo Usuário</h2>
+      <form id="usuarioForm">
+        <input type="text" placeholder="Nome" required>
+        <input type="email" placeholder="E-mail" required>
+        <input type="text" placeholder="Tipo (cliente/prestador)" required>
+        <input type="text" placeholder="Cidade">
+        <textarea placeholder="Bio"></textarea>
+        <button type="submit">Salvar</button>
+      </form>
+    </section>
+
+    <section class="list-section">
+      <h2>Lista de Usuários</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>Nome</th><th>Email</th><th>Tipo</th><th>Cidade</th>
+          </tr>
+        </thead>
+        <tbody id="listaUsuarios">
+          <!-- JavaScript insere aqui -->
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('usuarioForm');
+    const lista = document.getElementById('listaUsuarios');
+    let usuarios = [];
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const dados = Array.from(form.querySelectorAll('input, textarea')).map(i => i.value);
+      const novo = { id: usuarios.length + 1, nome: dados[0], email: dados[1], tipo: dados[2], cidade: dados[3], bio: dados[4] };
+      usuarios.push(novo);
+      atualizarTabela();
+      form.reset();
+    });
+    function atualizarTabela() {
+      lista.innerHTML = usuarios.map(u => `
+        <tr>
+          <td>${u.id}</td><td>${u.nome}</td><td>${u.email}</td><td>${u.tipo}</td><td>${u.cidade}</td>
+        </tr>`).join('');
+    }
+  </script>
+</body>
+</html>

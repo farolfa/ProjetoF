@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerenciar Serviços</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Serviços</h1>
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="usuarios.html">Usuários</a>
+      <a href="pedidos.html">Pedidos</a>
+      <a href="contratos.html">Contratos</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="form-section">
+      <h2>Cadastrar Serviço</h2>
+      <form id="servicoForm">
+        <input type="text" placeholder="Título" required>
+        <textarea placeholder="Descrição"></textarea>
+        <input type="text" placeholder="Categoria ID">
+        <button type="submit">Salvar</button>
+      </form>
+    </section>
+
+    <section class="list-section">
+      <h2>Serviços Cadastrados</h2>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Título</th><th>Categoria</th></tr>
+        </thead>
+        <tbody id="listaServicos"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    const servicos = [];
+    const form = document.getElementById('servicoForm');
+    const lista = document.getElementById('listaServicos');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const [titulo, descricao, categoria] = form.querySelectorAll('input, textarea');
+      servicos.push({ id: servicos.length + 1, titulo: titulo.value, descricao: descricao.value, categoria: categoria.value });
+      lista.innerHTML = servicos.map(s => `<tr><td>${s.id}</td><td>${s.titulo}</td><td>${s.categoria}</td></tr>`).join('');
+      form.reset();
+    });
+  </script>
+</body>
+</html>
